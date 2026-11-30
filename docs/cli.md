@@ -71,8 +71,8 @@ These override `config.env` values when given.
 | Flag | Description |
 | --- | --- |
 | `--aligner {star,hisat2}` | Aligner (overrides `CSRNA_ALIGNER`). |
-| `--genome-index GENOME_INDEX` | STAR genomeDir or HISAT2 prefix (overrides `CSRNA_GENOME_INDEX`). |
-| `--genome GENOME` | HOMER genome (overrides `CSRNA_GENOME`). |
+| `--genome-index GENOME_INDEX` | STAR genome directory or HISAT2 index prefix (overrides `CSRNA_GENOME_INDEX`; see [Reference Setup](reference-setup.md)). |
+| `--genome GENOME` | Installed HOMER genome name or readable genome FASTA path (overrides `CSRNA_GENOME`; see [Reference Setup](reference-setup.md)). |
 | `--gtf GTF` | GTF annotation file for the RIT/RIE metric (overrides `CSRNA_GTF`). |
 | `--copy-src COPY_SRC` | FASTQ copy source (overrides `CSRNA_COPY_SRC`). |
 | `--threads THREADS` | Threads (overrides `CSRNA_THREADS` / `SLURM_CPUS_PER_TASK`). |

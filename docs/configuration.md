@@ -20,6 +20,10 @@ The SLURM controller requires these values as flags:
 | `--genome` | `CSRNA_GENOME` | HOMER genome name or genome FASTA path |
 | `--aligner` | `CSRNA_ALIGNER` | `star` (default) or `hisat2` |
 
+`--genome-index` and `--genome` are different references. See
+[Reference Setup](reference-setup.md) for STAR, HISAT2, standard HOMER genomes,
+and custom HOMER genomes.
+
 `submit_array.sh` additionally requires `--partition` and `--conda-env`; those
 control SLURM and are not Python pipeline settings.
 

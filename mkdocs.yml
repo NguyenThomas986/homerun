@@ -38,6 +38,7 @@ nav:
   - Usage:
       - CLI Reference: cli.md
       - Input Files: input-files.md
+      - Reference Setup: reference-setup.md
       - Configuration: configuration.md
       - Pipeline: pipeline.md
       - SLURM: slurm.md
