@@ -236,11 +236,25 @@ Optional:
 | `--ntag-threshold` | `7` | Minimum tags to call a TSS cluster |
 | `--trim-min` | `20` | Discard reads shorter than this after trimming |
 | `--trim-max` | `58` | Discard reads longer than this after trimming |
-| `--trim-adapter` | `AGATCGGAAGAGCACACGTCT` | 3′ adapter sequence |
+| `--trim-adapter` | `AGATCGGAAGAGCACACGTCT` | 3′ adapter sequence; set manually for the library preparation kit |
 | `--skip-chr` | `chrEBV` | Chromosome to exclude from bedGraphs |
 | `--gtf` | | Genome annotation GTF; enables the `ritrie` step. Skipped (not an error) if unset |
 | `--csv` | | CSV or XLSX sample sheet; its biological identities take priority over filename parsing |
 | `--init-csv` | | Create `<project>/samples.csv` from discovered FASTQ filenames and exit |
+
+The adapter sequence is not detected automatically. Confirm it from the
+library preparation kit and set it with `--trim-adapter` (or
+`CSRNA_TRIM_ADAPTER`) when it differs from the default. For example:
+
+```bash
+homerun --project /path/to/project \
+  --genome-index /path/to/STARIndex --genome hg38 \
+  --trim-adapter TGGAATTCTCGGGTGCCAAGG
+```
+
+The example adapter is illustrative; use the sequence specified for your kit.
+The same configured adapter is currently used for csRNA/sRNA trimming with
+`homerTools` and paired-end totalRNA trimming with `skewer`.
 
 To pass extra flags directly to the Python pipeline (e.g. STAR tuning, or `--gtf`):
 

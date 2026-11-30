@@ -76,7 +76,7 @@ These override `config.env` values when given.
 | `--gtf GTF` | GTF annotation file for the RIT/RIE metric (overrides `CSRNA_GTF`). |
 | `--copy-src COPY_SRC` | FASTQ copy source (overrides `CSRNA_COPY_SRC`). |
 | `--threads THREADS` | Threads (overrides `CSRNA_THREADS` / `SLURM_CPUS_PER_TASK`). |
-| `--trim-adapter TRIM_ADAPTER` | 3′ adapter sequence. |
+| `--trim-adapter TRIM_ADAPTER` | 3′ adapter sequence, configured for the library preparation kit (default: `AGATCGGAAGAGCACACGTCT`; environment: `CSRNA_TRIM_ADAPTER`). |
 | `--trim-min TRIM_MIN` | Minimum read length after trimming. |
 | `--trim-max TRIM_MAX` | Maximum read length after trimming. |
 | `--ntag-threshold NTAG_THRESHOLD` | Minimum tags for TSS calling. |
