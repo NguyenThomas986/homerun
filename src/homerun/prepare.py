@@ -274,18 +274,17 @@ def write_config_summary(cfg) -> None:
     log.info("Wrote run configuration (%d sample(s), %d raw file(s)) to %s",
               len(samples), len(raw_files), out)
 
-def prepare(cfg) -> None:
+def prepare(cfg, require_star_index: bool = True) -> None:
     log.info("=== PREPARE: folders / stage loose / raw copy / STARIndex ===")
     validate_metadata_fastqs(cfg)
     if getattr(cfg, "force", False):
         wipe_outputs(cfg)
-    validate_gtf(cfg)
     setup_dirs(cfg)
     stage_loose_fastqs(cfg)
     copy_raw(cfg)
     validate_metadata_fastqs(cfg)
-    if cfg.aligner == "star":
+    if require_star_index and cfg.aligner == "star":
         ensure_starindex(cfg)
-    else:
+    elif require_star_index:
         log.info("Aligner is %s — skipping STARIndex.", cfg.aligner)
     write_config_summary(cfg)

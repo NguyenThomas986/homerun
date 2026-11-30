@@ -59,6 +59,7 @@ _QC_CSS = _COMMON_CSS + """
   .img-caption .cap-source { font-size: 10px; font-weight: 600; text-transform: uppercase;
                              letter-spacing: 0.07em; color: #aaa; margin-bottom: 4px; }
   .img-caption .cap-desc { font-size: 12px; color: #333; line-height: 1.55; }
+  .axis-note { font-size: 11px; color: #888; margin-top: 8px; }
   .data-section h2 { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500;
                      color: #888; margin-bottom: 8px; text-transform: uppercase;
                      letter-spacing: 0.08em; }
@@ -96,6 +97,18 @@ _PER_REPLICATE_STEMS = frozenset(_IMG_ORDER_PER_REPLICATE)
 _IMG_ORDER_LOGS = ["trim_stats_summary", "alignment_stats_summary"]
 
 _LOG_STEMS = frozenset(_IMG_ORDER_LOGS)
+
+_NUCLEOTIDE_FREQUENCY_STEMS = frozenset({
+    "nucleotide_frequency",
+    "nucleotide_frequency_per_replicate",
+    "tss_nucleotide_frequency",
+    "Aplot",
+})
+
+_AXIS_SCALE_NOTE = (
+    "Note: The Y-axis is automatically scaled for each plot. "
+    "Axis ranges may differ between samples."
+)
 
 # key: filename stem prefix (matched with startswith) -> (source, short description)
 _IMG_DESCRIPTIONS: dict[str, tuple[str, str]] = {
@@ -271,10 +284,14 @@ def _render_img_grid(imgs: list[Path], heading: str, note: str = "") -> str:
                                 f'<div class="cap-source">Source: {source}</div>'
                                 f'<div class="cap-desc">{text}</div>'
                                 f'</div>')
+            axis_note_html = ""
+            if f.stem in _NUCLEOTIDE_FREQUENCY_STEMS:
+                axis_note_html = f'<div class="axis-note">{_AXIS_SCALE_NOTE}</div>'
             items += (f'<div class="img-item">'
                       f'<div class="img-name">{f.name}</div>'
                       f'<img src="data:image/png;base64,{b64}" alt="{f.name}">'
                       f'{caption_html}'
+                      f'{axis_note_html}'
                       f"</div>")
         except Exception as exc:
             log.warning("report: could not embed %s: %s", f.name, exc)
@@ -383,6 +400,10 @@ def _pdf_styles():
         name="CapDesc", fontName="Helvetica", fontSize=9, leading=13,
         textColor=colors.HexColor("#333333"), spaceAfter=16, alignment=TA_LEFT))
     styles.add(ParagraphStyle(
+        name="AxisNote", fontName="Helvetica-Oblique", fontSize=8,
+        textColor=colors.HexColor("#888888"), spaceBefore=-10, spaceAfter=16,
+        alignment=TA_LEFT))
+    styles.add(ParagraphStyle(
         name="DataHeading", fontName="Courier-Bold", fontSize=9,
         textColor=colors.HexColor("#888888"), spaceBefore=16, spaceAfter=4,
         alignment=TA_LEFT))
@@ -427,6 +448,8 @@ def _pdf_img_block(f: Path, styles, avail_width: float, avail_height: float):
         block.append(Paragraph(text, styles["CapDesc"]))
     else:
         block.append(Spacer(1, 16))
+    if f.stem in _NUCLEOTIDE_FREQUENCY_STEMS:
+        block.append(Paragraph(_AXIS_SCALE_NOTE, styles["AxisNote"]))
     return KeepTogether(block)
 
 

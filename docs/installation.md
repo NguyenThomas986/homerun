@@ -9,10 +9,11 @@ The other two installation methods install only the Python package, so you will 
 ## Recommended: Conda (Bioconda)
 
 ```bash
-conda install -c bioconda homerun
+conda install -c bioconda homerun-csrna
 ```
 
-This pulls in every required tool automatically. Verify the install:
+The Bioconda package is named `homerun-csrna`; the installed command remains
+`homerun`. This pulls in every required tool automatically. Verify the install:
 
 ```bash
 homerun --help

@@ -20,6 +20,10 @@ The SLURM controller requires these values as flags:
 | `--genome` | `CSRNA_GENOME` | HOMER genome name or genome FASTA path |
 | `--aligner` | `CSRNA_ALIGNER` | `star` (default) or `hisat2` |
 
+`--genome-index` and `--genome` are different references. See
+[Reference Setup](reference-setup.md) for STAR, HISAT2, standard HOMER genomes,
+and custom HOMER genomes.
+
 `submit_array.sh` additionally requires `--partition` and `--conda-env`; those
 control SLURM and are not Python pipeline settings.
 
@@ -30,6 +34,7 @@ control SLURM and are not Python pipeline settings.
 | `--gtf` | `CSRNA_GTF` | unset; RIT/RIE is skipped |
 | `--csv` | `CSRNA_METADATA` | unset; parse identities from FASTQ filenames |
 | `--threads` | `CSRNA_THREADS` | `SLURM_CPUS_PER_TASK` or `20` |
+| `--trim-adapter` | `CSRNA_TRIM_ADAPTER` | `AGATCGGAAGAGCACACGTCT` |
 | `--trim-min` | `CSRNA_TRIM_MINLEN` | `20` |
 | `--trim-max` | `CSRNA_TRIM_MAXLEN` | `58` |
 | `--ntag-threshold` | `CSRNA_NTAG_THRESHOLD` | `7` |
@@ -37,6 +42,40 @@ control SLURM and are not Python pipeline settings.
 | `--cleanup-intermediates` | `CSRNA_CLEANUP_INTERMEDIATES` | off |
 
 See the [CLI reference](cli.md) for every flag and its meaning.
+
+## Adapter sequence
+
+HOMERun cannot infer the adapter from the reads or library name. Before each
+run, confirm the 3′ adapter sequence supplied by the library preparation kit
+manufacturer and configure that sequence manually. The built-in default is
+`AGATCGGAAGAGCACACGTCT`. It is passed to `homerTools trim -3` for single-end
+csRNA/sRNA libraries and to `skewer -x` for paired-end totalRNA libraries.
+
+Set a custom adapter for a direct run with `--trim-adapter`:
+
+```bash
+homerun \
+  --project /path/to/project \
+  --genome-index /indexes/hg38-star \
+  --genome hg38 \
+  --trim-adapter TGGAATTCTCGGGTGCCAAGG
+```
+
+For the SLURM controller, pass the Python option after `--`:
+
+```bash
+path/to/homerun/submit_array.sh \
+  --project /path/to/project \
+  --partition PARTITION_NAME \
+  --conda-env homerun \
+  --genome-index /indexes/hg38-star \
+  --genome hg38 \
+  -- --trim-adapter TGGAATTCTCGGGTGCCAAGG
+```
+
+Alternatively, export `CSRNA_TRIM_ADAPTER` before running HOMERun. The example
+sequence is illustrative only; use the sequence specified for your kit. One
+adapter setting currently applies to every library in a run.
 
 ## Generated run record
 

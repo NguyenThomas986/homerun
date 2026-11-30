@@ -58,6 +58,7 @@ homerun [-h] [--project PROJECT] [--csv CSV] [--init-csv]
 | `--count-samples` | Print the number of leaf runs (R1 files in RawData) and exit. |
 | `--count-groups` | Print the number of Species/Sample groups and exit. |
 | `--check-rerun` | Preflight for wrapper scripts: exit 1 (with a message) if every staged sample already has a populated `QC/` and `--force` was not given — i.e. the run would touch nothing new. Exit 0 otherwise. Submits/runs nothing itself; call it *before* submitting SLURM jobs. |
+| `--validate-references` | Validate references required by `--steps` (all steps by default), print actionable errors, and exit without running pipeline work. The SLURM controller calls this before submitting jobs. |
 | `--stage-raw` | Move loose `*_R1*` / `*_R2*` FASTQs into `RawData/` and exit. |
 
 See [Input files](input-files.md) for the required metadata columns, CSV/XLSX
@@ -71,12 +72,12 @@ These override `config.env` values when given.
 | Flag | Description |
 | --- | --- |
 | `--aligner {star,hisat2}` | Aligner (overrides `CSRNA_ALIGNER`). |
-| `--genome-index GENOME_INDEX` | STAR genomeDir or HISAT2 prefix (overrides `CSRNA_GENOME_INDEX`). |
-| `--genome GENOME` | HOMER genome (overrides `CSRNA_GENOME`). |
+| `--genome-index GENOME_INDEX` | STAR genome directory or HISAT2 index prefix (overrides `CSRNA_GENOME_INDEX`; see [Reference Setup](reference-setup.md)). |
+| `--genome GENOME` | Installed HOMER genome name or readable genome FASTA path (overrides `CSRNA_GENOME`; see [Reference Setup](reference-setup.md)). |
 | `--gtf GTF` | GTF annotation file for the RIT/RIE metric (overrides `CSRNA_GTF`). |
 | `--copy-src COPY_SRC` | FASTQ copy source (overrides `CSRNA_COPY_SRC`). |
 | `--threads THREADS` | Threads (overrides `CSRNA_THREADS` / `SLURM_CPUS_PER_TASK`). |
-| `--trim-adapter TRIM_ADAPTER` | 3′ adapter sequence. |
+| `--trim-adapter TRIM_ADAPTER` | 3′ adapter sequence, configured for the library preparation kit (default: `AGATCGGAAGAGCACACGTCT`; environment: `CSRNA_TRIM_ADAPTER`). |
 | `--trim-min TRIM_MIN` | Minimum read length after trimming. |
 | `--trim-max TRIM_MAX` | Maximum read length after trimming. |
 | `--ntag-threshold NTAG_THRESHOLD` | Minimum tags for TSS calling. |

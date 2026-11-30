@@ -229,18 +229,32 @@ Optional:
 | `--conda-module` | `anaconda3` | Cluster module that provides Conda |
 | `--aligner` | `star` | Aligner to use: `star` or `hisat2` |
 | `--throttle` | `16` | Max array tasks running at once |
-| `--tss-throttle` | `1` | Max concurrent TSS tasks; the safe default serializes writes to shared species-level `TSS/` directories |
+| `--tss-throttle` | `4` | Max concurrent TSS tasks |
 | `--email` | | Email address for SLURM notifications |
 | `--copy-src` | | Quoted glob path to FASTQs copied into `Species/RawData/` before array sizes are calculated |
 | `--starindex-url` | | URL to auto-download a STAR index tarball if none is found |
 | `--ntag-threshold` | `7` | Minimum tags to call a TSS cluster |
 | `--trim-min` | `20` | Discard reads shorter than this after trimming |
 | `--trim-max` | `58` | Discard reads longer than this after trimming |
-| `--trim-adapter` | `AGATCGGAAGAGCACACGTCT` | 3′ adapter sequence |
+| `--trim-adapter` | `AGATCGGAAGAGCACACGTCT` | 3′ adapter sequence; set manually for the library preparation kit |
 | `--skip-chr` | `chrEBV` | Chromosome to exclude from bedGraphs |
 | `--gtf` | | Genome annotation GTF; enables the `ritrie` step. Skipped (not an error) if unset |
 | `--csv` | | CSV or XLSX sample sheet; its biological identities take priority over filename parsing |
 | `--init-csv` | | Create `<project>/samples.csv` from discovered FASTQ filenames and exit |
+
+The adapter sequence is not detected automatically. Confirm it from the
+library preparation kit and set it with `--trim-adapter` (or
+`CSRNA_TRIM_ADAPTER`) when it differs from the default. For example:
+
+```bash
+homerun --project /path/to/project \
+  --genome-index /path/to/STARIndex --genome hg38 \
+  --trim-adapter TGGAATTCTCGGGTGCCAAGG
+```
+
+The example adapter is illustrative; use the sequence specified for your kit.
+The same configured adapter is currently used for csRNA/sRNA trimming with
+`homerTools` and paired-end totalRNA trimming with `skewer`.
 
 To pass extra flags directly to the Python pipeline (e.g. STAR tuning, or `--gtf`):
 
@@ -264,11 +278,11 @@ path/to/homerun/submit_array.sh \
 Or call the Python package directly for the same output:
 
 ```
-$ python -m csrnaseq --help
-usage: csrnaseq [-h] [--project PROJECT] [--log-path LOG_PATH]
+$ python -m homerun --help
+usage: homerun [-h] [--project PROJECT] [--log-path LOG_PATH]
                  [--steps {trim,align,tagdirs,tagdirs-combo,bedgraphs,tss,ritrie,qc,stability,report} [{trim,align,tagdirs,tagdirs-combo,bedgraphs,tss,ritrie,qc,stability,report} ...]]
                  [--sample-index SAMPLE_INDEX] [--group-index GROUP_INDEX] [--skip-prepare] [--only-prepare] [--count-samples] [--count-groups]
-                 [--stage-raw] [--aligner {star,hisat2}] [--genome-index GENOME_INDEX] [--genome GENOME] [--gtf GTF] [--copy-src COPY_SRC]
+                 [--validate-references] [--stage-raw] [--aligner {star,hisat2}] [--genome-index GENOME_INDEX] [--genome GENOME] [--gtf GTF] [--copy-src COPY_SRC]
                  [--threads THREADS] [--trim-adapter TRIM_ADAPTER] [--trim-min TRIM_MIN] [--trim-max TRIM_MAX] [--ntag-threshold NTAG_THRESHOLD]
                  [--skip-chr SKIP_CHR] [--star-filter-multimap STAR_FILTER_MULTIMAP] [--star-multimap-out STAR_MULTIMAP_OUT]
                  [--star-multimap-order {Random,Old_2.4}] [--hisat2-strandness {F,R,FR,RF}]
@@ -297,19 +311,21 @@ optional arguments:
   --only-prepare        Run prepare and exit.
   --count-samples       Print number of leaf runs (R1 files in RawData) and exit.
   --count-groups        Print number of Species/Sample groups and exit.
+  --validate-references
+                        Validate references required by --steps and exit without running pipeline work.
   --stage-raw           Move loose *_R1*/*_R2* FASTQs into RawData/ and exit.
 
 config overrides (override config.env when given):
   --aligner {star,hisat2}
                         Aligner (overrides CSRNA_ALIGNER).
   --genome-index GENOME_INDEX
-                        STAR genomeDir or HISAT2 prefix (overrides CSRNA_GENOME_INDEX).
-  --genome GENOME       HOMER genome (overrides CSRNA_GENOME).
+                        STAR genome directory or HISAT2 index prefix (overrides CSRNA_GENOME_INDEX).
+  --genome GENOME       Installed HOMER genome name or genome FASTA path (overrides CSRNA_GENOME).
   --gtf GTF             GTF annotation file for RIT/RIE metric (overrides CSRNA_GTF).
   --copy-src COPY_SRC   FASTQ copy source (overrides CSRNA_COPY_SRC).
   --threads THREADS     Threads (overrides CSRNA_THREADS / SLURM_CPUS_PER_TASK).
   --trim-adapter TRIM_ADAPTER
-                        3' adapter sequence.
+                        3' adapter sequence configured for the library preparation kit.
   --trim-min TRIM_MIN   Minimum read length after trimming.
   --trim-max TRIM_MAX   Maximum read length after trimming.
   --ntag-threshold NTAG_THRESHOLD

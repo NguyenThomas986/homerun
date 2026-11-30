@@ -89,6 +89,10 @@ PY_ARGS=( --project "${PROJECT}" --aligner "${ALIGNER}"
 [ -n "${COPY_SRC}" ] && PY_ARGS+=( --copy-src "${COPY_SRC}" )
 [ ${#EXTRA[@]} -gt 0 ] && PY_ARGS+=( "${EXTRA[@]}" )
 
+# Validate every required reference on the submission node before the first
+# sbatch call. A failure exits under set -e and submits no jobs.
+python -m homerun "${PY_ARGS[@]}" --validate-references
+
 # Stage loose FASTQs, then run the read-only completed-rerun preflight before
 # the prepare job can mutate any pipeline output.
 python -m homerun "${PY_ARGS[@]}" --stage-raw

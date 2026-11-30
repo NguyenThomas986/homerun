@@ -38,9 +38,11 @@ nav:
   - Usage:
       - CLI Reference: cli.md
       - Input Files: input-files.md
+      - Reference Setup: reference-setup.md
       - Configuration: configuration.md
       - Pipeline: pipeline.md
       - SLURM: slurm.md
+      - Computational Resources: resources.md
   - QC & Reports:
       - Quality Control: qc.md
       - Reports: reports.md

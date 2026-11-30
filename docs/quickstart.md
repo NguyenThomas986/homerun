@@ -4,6 +4,10 @@
 
 Copy your FASTQ files into your project folder.
 
+Prepare a matching aligner index and HOMER genome before starting. The
+[Reference Setup guide](reference-setup.md) includes STAR, HISAT2, hg38, mm10,
+and custom-genome examples.
+
 Then run HomeRun using one of the options below.
 
 ## Run on SLURM (recommended)
@@ -26,16 +30,24 @@ path/to/submit_array.sh \
 If you do not have access to a SLURM cluster, run HOMERun directly:
 
 ```bash
-homerun --project /path/to/project --genome hg38
+homerun \
+  --project /path/to/project \
+  --genome-index /path/to/STARindex \
+  --genome hg38
 ```
 
 Or run it as a Python module:
 
 ```bash
-python -m homerun --project /path/to/project --genome hg38
+python -m homerun \
+  --project /path/to/project \
+  --genome-index /path/to/STARindex \
+  --genome hg38
 ```
 
-In these examples, `hg38` is the genome identifier (homo_sapiens). Replace it with the genome appropriate for your dataset.
+In these examples, `hg38` is an installed HOMER genome and `STARindex` is a
+STAR index built from the same hg38 assembly. Replace both with matching
+references for your dataset.
 
 <!-- TODO: confirm module name (homerun vs csrnaseq) and the required flags -->
 

@@ -19,6 +19,10 @@ are embedded in the generated reports; the matching SVG files remain editable
 and scale cleanly for figures and presentations. This includes the combined,
 per-replicate, and TSS-centered nucleotide-frequency plots.
 
+!!! note "Nucleotide-frequency Y-axis"
+    The Y-axis is automatically scaled for each plot. Axis ranges may differ
+    between samples and should be checked when visually comparing plots.
+
 Missing optional inputs cause the relevant plot to be skipped with a log
 message; they do not invalidate unrelated QC.
 

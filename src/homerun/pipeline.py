@@ -25,6 +25,7 @@ import sys
 
 from .config import load_config
 from .metadata import initialize_metadata_csv, validate_metadata_fastqs
+from .references import validate_references
 from .utils import (
     setup_logging,
     log,
@@ -246,6 +247,15 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
 
+    p.add_argument(
+        "--validate-references",
+        action="store_true",
+        help=(
+            "Validate references required by --steps (all pipeline steps by "
+            "default), print actionable errors, and exit without running work."
+        ),
+    )
+
 
     p.add_argument(
         "--stage-raw",
@@ -278,7 +288,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--genome-index",
         default=None,
         help=(
-            "STAR genomeDir or HISAT2 prefix "
+            "STAR genome directory or HISAT2 index prefix "
             "(overrides CSRNA_GENOME_INDEX)."
         ),
     )
@@ -287,7 +297,10 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument(
         "--genome",
         default=None,
-        help="HOMER genome (overrides CSRNA_GENOME).",
+        help=(
+            "Installed HOMER genome name or genome FASTA path "
+            "(overrides CSRNA_GENOME)."
+        ),
     )
 
 
@@ -416,8 +429,23 @@ def run_pipeline(
     group_index=None,
 ) -> None:
 
+    selected = [
+        step
+        for step in STEP_ORDER
+        if not steps or step in steps
+    ]
+
+    validate_references(
+        cfg,
+        selected,
+        STEP_ORDER,
+        allow_star_download=not skip_prepare,
+    )
+
     if not skip_prepare:
-        prepare.prepare(cfg)
+        prepare.prepare(cfg, require_star_index="align" in selected)
+
+    validate_references(cfg, selected, STEP_ORDER)
 
 
     missing = check_tools(
@@ -467,13 +495,6 @@ def run_pipeline(
             len(groups)-1,
             *group,
         )
-
-
-    selected = [
-        step
-        for step in STEP_ORDER
-        if not steps or step in steps
-    ]
 
 
     log.info(
@@ -614,6 +635,21 @@ def main(argv=None) -> int:
         return 0
 
 
+    if args.validate_references:
+        try:
+            validate_references(
+                cfg,
+                args.steps,
+                STEP_ORDER,
+                allow_star_download=True,
+            )
+        except ValueError as exc:
+            print(f"Reference validation failed: {exc}", file=sys.stderr)
+            return 1
+        print("Reference validation passed.")
+        return 0
+
+
 
     print_banner()
 
@@ -697,8 +733,15 @@ def main(argv=None) -> int:
     try:
 
         if args.only_prepare:
-
-            prepare.prepare(cfg)
+            validate_references(
+                cfg,
+                args.steps,
+                STEP_ORDER,
+                allow_star_download=True,
+            )
+            selected = set(STEP_ORDER if not args.steps else args.steps)
+            prepare.prepare(cfg, require_star_index="align" in selected)
+            validate_references(cfg, args.steps, STEP_ORDER)
 
             log.info(
                 "Prepare complete."

@@ -7,6 +7,10 @@ HOMERun analyzes csRNA-seq data as a series of steps, each handled by an establi
 Sequencing reads carry adapter sequence that must be removed, and csRNA/sRNA reads are size-selected (roughly 20–58 nt).
 
 - **Tool:** HOMER `homerTools trim` (csRNA, sRNA); skewer for paired-end totalRNA
+- **Adapter:** configure the 3′ sequence manually for the library preparation
+  kit with `--trim-adapter` or `CSRNA_TRIM_ADAPTER`. The current default is
+  `AGATCGGAAGAGCACACGTCT`; see [Configuration](configuration.md#adapter-sequence)
+  for examples.
 <!-- TODO: confirm trimming tool(s) and the exact size range -->
 
 ## 2. Alignment to the genome
