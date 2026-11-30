@@ -58,6 +58,7 @@ homerun [-h] [--project PROJECT] [--csv CSV] [--init-csv]
 | `--count-samples` | Print the number of leaf runs (R1 files in RawData) and exit. |
 | `--count-groups` | Print the number of Species/Sample groups and exit. |
 | `--check-rerun` | Preflight for wrapper scripts: exit 1 (with a message) if every staged sample already has a populated `QC/` and `--force` was not given — i.e. the run would touch nothing new. Exit 0 otherwise. Submits/runs nothing itself; call it *before* submitting SLURM jobs. |
+| `--validate-references` | Validate references required by `--steps` (all steps by default), print actionable errors, and exit without running pipeline work. The SLURM controller calls this before submitting jobs. |
 | `--stage-raw` | Move loose `*_R1*` / `*_R2*` FASTQs into `RawData/` and exit. |
 
 See [Input files](input-files.md) for the required metadata columns, CSV/XLSX

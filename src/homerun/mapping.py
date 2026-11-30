@@ -18,6 +18,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 from .utils import run, log, assay_for_fastq, done, list_r1, leaf_dir, find_r2_for_r1
+from .references import validate_aligner_index
 
 
 def _check_index(cfg) -> None:
@@ -147,7 +148,7 @@ def map_one(cfg, r1) -> None:
 
 
 def run_mapping(cfg, sample_index=None) -> None:
-    _check_index(cfg)
+    validate_aligner_index(cfg)
     log.info("mapping with %s (index: %s)", cfg.aligner.upper(), cfg.genome_index)
     r1s = list_r1(cfg)
     if not r1s:

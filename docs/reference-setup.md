@@ -12,6 +12,11 @@ example, combine a GRCh38/hg38 STAR index with a GRCh37/hg19 HOMER genome or
 GTF. Chromosome names must also be compatible (`chr1` versus `1` mismatches can
 break annotation and other downstream comparisons).
 
+HOMERun validates the references required by the selected pipeline stages
+before work begins. You can run the same preflight explicitly with
+`homerun ... --validate-references`; the SLURM controller runs it before its
+first `sbatch` call.
+
 ## Download FASTA and GTF files
 
 Download a genome FASTA and gene annotation GTF from a single provider and
@@ -36,14 +41,14 @@ Create an empty output directory, then run STAR's genome-generation mode:
 
 ```bash
 STAR_INDEX=/references/hg38/STARIndex
-mkdir -p $STAR_INDEX
+mkdir -p "$STAR_INDEX"
 
 STAR \
   --runMode genomeGenerate \
   --runThreadN 16 \
-  --genomeDir $STAR_INDEX \
-  --genomeFastaFiles $FASTA \
-  --sjdbGTFfile $GTF \
+  --genomeDir "$STAR_INDEX" \
+  --genomeFastaFiles "$FASTA" \
+  --sjdbGTFfile "$GTF" \
   --sjdbOverhang 99
 ```
 
@@ -65,7 +70,7 @@ Choose an output prefix and build the index from the same FASTA:
 
 ```bash
 mkdir -p /references/hg38/hisat2
-hisat2-build -p 16 $FASTA /references/hg38/hisat2/hg38
+hisat2-build -p 16 "$FASTA" /references/hg38/hisat2/hg38
 ```
 
 This creates files such as `hg38.1.ht2` through `hg38.8.ht2` (or `.ht2l` for
