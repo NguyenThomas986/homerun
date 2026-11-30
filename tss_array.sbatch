@@ -4,8 +4,7 @@
 #SBATCH --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=64G
 # Phase 5: one task per Species/Sample — call individual and combo TSRs into
 # Species/TSS/.
-# submit_array.sh defaults this array to one concurrent task so samples of
-# the same species cannot collide in tool-created temporary files.
+# submit_array.sh limits this array separately with --tss-throttle (default 4).
 # Indexed by --group-index into
 # utils.list_samples(cfg). Each csRNA r-X is paired with the matching sRNA r-X;
 # each condition-preserving csRNA combo is paired with its corresponding combo.

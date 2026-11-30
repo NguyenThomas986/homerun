@@ -52,6 +52,10 @@ condition combos from reaching TSS calling.
 - `--throttle` limits align, tag-directory, and bedGraph arrays (default `16`).
 - `--tss-throttle` limits sample-level TSS array tasks (default `4`).
 
+See [Computational Resources](resources.md) for the current per-stage SLURM
+requests, aggregate concurrency, pilot-based runtime and disk estimates, and
+configuration guidance.
+
 Logs are written to `<project>/logs_slurm/`. The final submission summary prints
 every SLURM job ID.
 

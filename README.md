@@ -229,7 +229,7 @@ Optional:
 | `--conda-module` | `anaconda3` | Cluster module that provides Conda |
 | `--aligner` | `star` | Aligner to use: `star` or `hisat2` |
 | `--throttle` | `16` | Max array tasks running at once |
-| `--tss-throttle` | `1` | Max concurrent TSS tasks; the safe default serializes writes to shared species-level `TSS/` directories |
+| `--tss-throttle` | `4` | Max concurrent TSS tasks |
 | `--email` | | Email address for SLURM notifications |
 | `--copy-src` | | Quoted glob path to FASTQs copied into `Species/RawData/` before array sizes are calculated |
 | `--starindex-url` | | URL to auto-download a STAR index tarball if none is found |

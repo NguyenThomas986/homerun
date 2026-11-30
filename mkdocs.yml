@@ -42,6 +42,7 @@ nav:
       - Configuration: configuration.md
       - Pipeline: pipeline.md
       - SLURM: slurm.md
+      - Computational Resources: resources.md
   - QC & Reports:
       - Quality Control: qc.md
       - Reports: reports.md
