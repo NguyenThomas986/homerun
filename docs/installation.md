@@ -22,9 +22,13 @@ homerun --help
 ## PyPI (pip)
 
 ```bash
-pip install homerun
+pip install homerun-csRNA
 ```
-<!-- TODO: confirm PyPI distribution name; "homerun" may be taken. Import name can stay `homerun` even if the published name differs. -->
+
+The PyPI distribution is named `homerun-csRNA`; Python package indexes treat
+project names case-insensitively, so `homerun-csrna` is equivalent. The
+installed command and import package are both named `homerun`. The unrelated
+name `homerun` is not this project's PyPI distribution.
 
 pip installs the Python package only. The external tools must already be on your `PATH`. The easiest way is a dedicated conda environment:
 
@@ -45,6 +49,7 @@ pip install -e .
 ## Requirements
 
 - Python >= 3.9
-- A SLURM-based HPC cluster
-- External tools: HOMER, STAR, HISAT2, samtools, skewer
+- A SLURM-based HPC cluster only when using `submit_array.sh`; direct Python
+  execution does not require SLURM
+- External tools: HOMER, STAR or HISAT2, and skewer for paired-end total RNA
 <!-- TODO: confirm minimum tool versions -->

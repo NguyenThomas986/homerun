@@ -294,7 +294,7 @@ usage: homerun [-h] [--project PROJECT] [--log-path LOG_PATH]
 /_/ /_/\____/_/ /_/ /_/\___/_/   \__,_/_/ /_/ 
 
 RNA-seq analysis pipeline for HPC clusters.
-Version: 1.0.0
+Version: 1.1.3
 
 optional arguments:
   -h, --help            show this help message and exit
