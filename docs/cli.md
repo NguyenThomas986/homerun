@@ -16,7 +16,7 @@ On start, `homerun` prints:
 /_/ /_/\____/_/ /_/ /_/\___/_/   \__,_/_/ /_/
 
 RNA-seq analysis pipeline for HPC clusters.
-Version: 1.0.0
+Version: 1.1.3
 ```
 <!-- TODO: banner still says "RNA-seq"; source string in build_parser/_BANNER should read "csRNA-seq" — update there and this block together. Version is hardcoded here; it will drift when __version__ changes. -->
 

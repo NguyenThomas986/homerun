@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib
+from importlib.metadata import version
 
 import pytest
 
@@ -9,6 +10,11 @@ import pytest
 def test_homerun_imports():
     import homerun
     assert homerun is not None
+
+
+def test_runtime_version_matches_distribution_metadata():
+    import homerun
+    assert homerun.__version__ == version("homerun-csRNA")
 
 
 @pytest.mark.parametrize("module_name", [
